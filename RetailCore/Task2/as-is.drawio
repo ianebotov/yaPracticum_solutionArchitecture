@@ -1,0 +1,133 @@
+<mxfile host="Electron" agent="Mozilla/5.0">
+  <diagram name="AS-IS RetailCore" id="as-is-retailcore">
+    <mxGraphModel dx="1144" dy="811" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" value="RetailCore - AS-IS Architecture" vertex="1">
+          <mxGeometry height="30" width="370" x="180" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-actors-bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f8ff;strokeColor=#6c8ebf;arcSize=3;" value="" vertex="1">
+          <mxGeometry height="100" width="700" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-actors-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" value="Внешние участники" vertex="1">
+          <mxGeometry height="20" width="150" x="50" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="customers" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Клиенты&#xa;(сайт, мобильное)" vertex="1">
+          <mxGeometry height="50" width="100" x="80" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="marketplaces" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Маркетплейсы" vertex="1">
+          <mxGeometry height="50" width="100" x="210" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="payment-providers" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Платёжные&#xa;провайдеры" vertex="1">
+          <mxGeometry height="50" width="100" x="340" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="logistics-partners" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Логистич.&#xa;партнёры" vertex="1">
+          <mxGeometry height="50" width="100" x="470" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="analytics-team" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Аналитика&#xa;команда" vertex="1">
+          <mxGeometry height="50" width="100" x="600" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="platform-bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#666666;arcSize=3;" value="" vertex="1">
+          <mxGeometry height="400" width="700" x="40" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="platform-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" value="RetailCore" vertex="1">
+          <mxGeometry height="20" width="75" x="50" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="monolith-bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#d6b656;arcSize=3;" value="" vertex="1">
+          <mxGeometry height="170" width="550" x="50" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="monolith-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=1;" value="Монолитное ядро (Java)" vertex="1">
+          <mxGeometry height="20" width="200" x="70" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="order-processing" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Оформление&#xa;заказа" vertex="1">
+          <mxGeometry height="60" width="100" x="80" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="promo-pricing" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Промо и&#xa;ценообразов." vertex="1">
+          <mxGeometry height="60" width="100" x="210" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="status-mgmt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Управление&#xa;статусами" vertex="1">
+          <mxGeometry height="60" width="100" x="340" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="payments" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Платежи" vertex="1">
+          <mxGeometry height="60" width="100" x="470" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="logistics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Логистика" vertex="1">
+          <mxGeometry height="50" width="100" x="470" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="delivery-calc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Расчёт&#xa;доставки" vertex="1">
+          <mxGeometry height="50" width="100" x="80" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="batch-proc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Batch-проц.&#xa;(статусы)" vertex="1">
+          <mxGeometry height="50" width="100" x="210" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="fallback" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Fallback&#xa;механизмы" vertex="1">
+          <mxGeometry height="50" width="100" x="340" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="oracle-db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" value="Oracle&lt;br&gt;Заказы, Платежи,&lt;br&gt;Статусы, Промо,&lt;br&gt;Логистика&lt;br&gt;PL/SQL-пакеты" vertex="1">
+          <mxGeometry height="160" width="140" x="255" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="dotnet-svc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" value=".NET-сервис&#xa;(интеграции,&#xa;унаследованный)&#xa;Обмен через Oracle" vertex="1">
+          <mxGeometry height="70" width="120" x="70" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="python-svcs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" value="Python-сервисы" vertex="1">
+          <mxGeometry height="70" width="120" x="70" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="analytics-wh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" value="Аналитич.&#xa;витрины&#xa;Прямые&#xa;SQL-запросы к Oracle" vertex="1">
+          <mxGeometry height="70" width="120" x="460" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="manual-ops" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" value="Ручные&lt;br&gt;операции" vertex="1">
+          <mxGeometry height="70" width="120" x="460" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="conn1" edge="1" parent="1" source="customers" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" value="HTTP/REST">
+          <mxGeometry relative="1" x="-0.2482" y="1" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="129.2" y="207.62" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn2" edge="1" parent="1" source="marketplaces" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.382;entryY=0.008;entryDx=0;entryDy=0;entryPerimeter=0;" target="monolith-bg" value="API (разные форматы)">
+          <mxGeometry relative="1" x="-0.2716" as="geometry">
+            <mxPoint y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn3" edge="1" parent="1" source="payment-providers" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.615;entryY=0.02;entryDx=0;entryDy=0;entryPerimeter=0;" target="monolith-bg" value="API/callback">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn4" edge="1" parent="1" source="logistics-partners" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.852;entryY=0.003;entryDx=0;entryDy=0;entryPerimeter=0;" target="monolith-bg" value="API (разные форматы)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn5" edge="1" parent="1" source="analytics-team" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="analytics-wh" value="SQL-запросы к Oracle">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650.05" y="435" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn6" edge="1" parent="1" source="monolith-bg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="oracle-db" value="JDBC/SQL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn7" edge="1" parent="1" source="dotnet-svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=47.5;entryPerimeter=0;" target="oracle-db" value="SQL-запросы">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn8" edge="1" parent="1" source="analytics-wh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=47.5;entryPerimeter=0;" target="oracle-db" value="SQL-запросы">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn9" edge="1" parent="1" source="python-svcs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=112.5;entryPerimeter=0;" target="oracle-db" value="REST/DB">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220.05" y="525" />
+              <mxPoint x="220.05" y="512.52" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conn10" edge="1" parent="1" source="manual-ops" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=112.5;entryPerimeter=0;" target="oracle-db" value="SQL-запросы">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="520" y="529.95" as="sourcePoint" />
+            <mxPoint x="395" y="482.45" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
