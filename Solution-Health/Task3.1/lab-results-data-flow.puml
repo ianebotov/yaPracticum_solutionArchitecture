@@ -1,0 +1,22 @@
+@startuml
+title Поток данных: готовность анализа в LIS → отображение в мобильном приложении
+
+start
+:LIS: результат анализа готов;
+:LIS: запись LabResultReady в transactional outbox;
+:LIS: публикация в Kafka topic lab.results.ready\n(at-least-once, eventId);
+:CRM consumer: проверка eventId (идемпотентность);
+if (Дубликат?) then (да)
+  :Пропуск обработки;
+  stop
+else (нет)
+  :CRM: обновление результатов пациента;
+endif
+:CRM: публикация LabResultAvailableForPatient;
+:Сервис уведомлений: push/SMS пациенту\n(RabbitMQ);
+:Пациент открывает мобильное приложение;
+:API Gateway;
+:CRM: отдача актуальных данных;
+:Отображение в приложении;
+stop
+@enduml

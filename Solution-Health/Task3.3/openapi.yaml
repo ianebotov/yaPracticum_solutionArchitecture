@@ -1,0 +1,127 @@
+openapi: 3.0.3
+info:
+  title: Health+ Mobile API
+  version: 1.0.0
+  description: Получить список записей пациента.
+
+servers:
+  - url: https://api.healthplus.com/api/v1
+    description: Версия API в URL
+
+paths:
+  /appointments:
+    get:
+      summary: Список записей пациента
+      description: Возвращает записи текущего пациента с фильтрацией и пагинацией limit/offset.
+      operationId: listAppointments
+      tags:
+        - Appointments
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          description: Фильтр по статусу записи
+          schema:
+            type: string
+            enum: [upcoming, past, cancelled]
+            default: upcoming
+        - name: limit
+          in: query
+          description: Максимум записей в ответе
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          description: Смещение от начала выборки
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        "200":
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppointmentListResponse"
+              examples:
+                upcoming:
+                  value:
+                    data:
+                      - id: "appointments-1"
+                        doctorName: "Иванова А.С."
+                        specialty: "Терапевт"
+                        startsAt: "2026-12-20T18:30:00+03:00"
+                        status: upcoming
+                        clinicAddress: "Москва, ул. Примерная, 1"
+                    pagination:
+                      limit: 20
+                      offset: 0
+                      total: 1
+        "401":
+          description: Неавторизованный запрос
+          content:
+            application/json:
+              examples:
+                missingToken:
+                  value:
+                    error: unauthorized
+                    message: Требуется действительный Bearer JWT
+        "500":
+          description: Внутренняя ошибка
+          content:
+            application/json:
+              examples:
+                serverError:
+                  value:
+                    error: internal_error
+                    message: Сервис временно недоступен, повторите позже
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Appointment:
+      type: object
+      required: [id, doctorName, startsAt, status]
+      properties:
+        id:
+          type: string
+        doctorName:
+          type: string
+        specialty:
+          type: string
+        startsAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [upcoming, past, cancelled]
+        clinicAddress:
+          type: string
+    AppointmentListResponse:
+      type: object
+      required: [data, pagination]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Appointment"
+        pagination:
+          type: object
+          required: [limit, offset, total]
+          properties:
+            limit:
+              type: integer
+            offset:
+              type: integer
+            total:
+              type: integer

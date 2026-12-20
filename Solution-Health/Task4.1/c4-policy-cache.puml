@@ -1,0 +1,17 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Кеш полисов для снижения нагрузки на 1С
+
+Person(patient, "Пациент", "Запись с проверкой ДМС")
+System(mobile, "Мобильное приложение", "")
+System(gateway, "API Gateway", "Тайм-аут, CB, rate limit")
+System(cache, "Кеш полисов (Redis)", "Cache-aside")
+System_Ext(policies, "1С: Полисы", "HTTP-шлюз, узкое место >50 RPS")
+
+Rel(patient, mobile, "HTTPS")
+Rel(mobile, gateway, "POST /appointments", "REST")
+Rel(gateway, cache, "Проверка полиса", "read/write")
+Rel(cache, policies, "Промах кеша / фоновое обновление", "HTTP")
+
+@enduml

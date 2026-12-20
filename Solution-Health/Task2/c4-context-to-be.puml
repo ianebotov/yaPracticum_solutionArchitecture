@@ -1,0 +1,54 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Контекстная диаграмма целевой архитектуры «Здоровье+» (TO-BE)
+
+Person(patient, "Пациент", "Запись, оплата, анализы, ДМС")
+Person(doctor, "Врач", "Расписание и анализы")
+Person(lab, "Лаборант", "Контроль результатов анализов")
+
+System(mobile, "Мобильное приложение", "iOS / Android")
+System(web, "Веб-портал", "Текущий интерфейс врачей и администраторов")
+System(gateway, "API Gateway", "Единая точка входа: auth, rate limit, идемпотентность, маршрутизация")
+System(idp, "Identity Provider", "OAuth 2.0 / OIDC, выдача JWT")
+System(orchestrator, "Saga Orchestrator", "Координация распределённой записи и компенсаций")
+System(broker, "Брокер событий (Kafka)", "Доменные события, replay, at-least-once")
+System(policyCache, "Кеш полисов", "Redis: снижение нагрузки на 1С")
+
+System(schedule, "Расписание", "Слоты и записи, Java + PostgreSQL")
+System(crm, "CRM", "Карточка пациента и результаты анализов")
+System(lis, "LIS (лабораторная)", "Результаты анализов, SOAP/FTP + адаптер событий")
+System(policies, "1С: Полисы", "Проверка и прикрепление полисов ДМС")
+System(notify, "Уведомления", "Email, SMS, push через RabbitMQ")
+System_Ext(payment, "Платёжный шлюз", "Внешний REST API")
+
+Rel(patient, mobile, "HTTPS")
+Rel(mobile, gateway, "HTTPS + JWT")
+Rel(mobile, idp, "Аутентификация", "OAuth 2.0 / OIDC")
+Rel(doctor, web, "HTTPS")
+Rel(lab, lis, "Просмотр результатов", "UI / API")
+
+Rel(web, schedule, "Запись/слоты", "REST синхронно")
+Rel(web, crm, "Данные пациентов", "REST синхронно")
+
+Rel(gateway, schedule, "Запись, слоты", "REST синхронно")
+Rel(gateway, crm, "Чтение карточки и анализов", "REST синхронно")
+Rel(gateway, orchestrator, "Старт записи", "REST / async команды")
+Rel(gateway, policyCache, "Проверка полиса", "REST / cache-aside")
+Rel(policyCache, policies, "Обновление кеша", "HTTP синхронно")
+
+Rel(orchestrator, schedule, "Бронь/отмена слота", "REST")
+Rel(orchestrator, policies, "Проверка полиса", "HTTP")
+Rel(orchestrator, payment, "Оплата / возврат", "REST + Idempotency-Key")
+Rel(orchestrator, broker, "Команды/ответы Saga", "Kafka async")
+Rel(orchestrator, lis, "Запись, слоты", "REST синхронно")
+
+
+Rel(lis, broker, "Результаты анализов (outbox)", "Kafka async")
+Rel(broker, crm, "Обновление результатов", "Kafka consumer")
+Rel(broker, notify, "Отправка уведомлений", "Kafka → AMQP")
+Rel(notify, patient, "Push / SMS", "асинхронно")
+
+Rel(payment, orchestrator, "Отправка статуса платежа", "HTTPS callback")
+
+@enduml

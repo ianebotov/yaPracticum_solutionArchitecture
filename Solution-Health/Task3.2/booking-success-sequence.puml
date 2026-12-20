@@ -1,0 +1,54 @@
+@startuml
+title Успешная Saga: запись + полис + оплата + лаборатория
+
+actor Patient as patient
+participant "Mobile App" as app
+participant "API Gateway" as gw
+participant "Saga Orchestrator" as saga
+participant "1С Полисы" as policies
+participant "Расписание" as schedule
+participant "LIS" as lis
+participant "Платёжный шлюз" as pay
+participant "Уведомления" as notify
+
+patient -> app: Записаться (слот, врач, полис)
+app -> gw: POST /api/v1/appointments\nIdempotency-Key + Bearer JWT
+activate gw
+gw -> gw: Проверка Idempotency-Key
+alt New-Idempotency-Key
+gw -> saga: StartBookingSaga
+activate saga
+saga --> gw: Created
+end
+gw --> app: 200
+deactivate gw
+app --> patient: Запись создана, результат в уведомлении
+
+saga -> policies: Проверить полис
+activate policies
+policies --> saga
+deactivate policies
+
+saga -> schedule: Зарезервировать слот(Idempotency-Key)
+activate schedule
+schedule --> saga
+deactivate schedule
+
+saga -> lis: Зарезервировать слот в лаборатории(Idempotency-Key)
+activate lis
+lis --> saga
+deactivate lis
+
+saga -> pay: Списать оплату(Idempotency-Key)
+activate pay
+pay --> saga
+deactivate pay
+
+saga -> notify: Отправить уведомление
+activate notify
+notify --> saga
+deactivate notify
+
+deactivate saga
+
+@enduml
